@@ -1,0 +1,45 @@
+{
+  "_comment": "Static payloads for cases where a fixed, inspectable body is clearer than a builder call. Most tests should prefer PetBuilder - see src/api/builders/pet.builder.ts.",
+
+  "minimalValidPet": {
+    "id": 9876543210,
+    "name": "minimal-pet",
+    "photoUrls": []
+  },
+
+  "fullyPopulatedPet": {
+    "id": 9876543211,
+    "name": "fully-populated-pet",
+    "category": { "id": 2, "name": "cats" },
+    "photoUrls": [
+      "https://example.com/photo-1.jpg",
+      "https://example.com/photo-2.jpg"
+    ],
+    "tags": [
+      { "id": 1, "name": "automation" },
+      { "id": 2, "name": "regression" }
+    ],
+    "status": "pending"
+  },
+
+  "malformedPayloads": {
+    "emptyObject": {},
+    "nullFields": { "id": null, "name": null, "photoUrls": null },
+    "arrayInsteadOfObject": [],
+    "wrongTypes": {
+      "id": "not-a-number",
+      "name": 12345,
+      "photoUrls": "not-an-array",
+      "status": true
+    }
+  },
+
+  "invalidPetIds": {
+    "nonNumeric": "abc",
+    "negative": -1,
+    "zero": 0,
+    "veryLarge": 99999999999999999,
+    "specialCharacters": "%20%27",
+    "sqlInjectionAttempt": "1 OR 1=1"
+  }
+}
